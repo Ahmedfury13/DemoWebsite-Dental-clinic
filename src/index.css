@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Pearl Dental Studio — Design Tokens                                */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --color-navy-50: #f0f5fb;
+  --color-navy-100: #dce8f5;
+  --color-navy-200: #b9d0e9;
+  --color-navy-300: #8ab0d8;
+  --color-navy-400: #5a8bc2;
+  --color-navy-500: #3a6ca8;
+  --color-navy-600: #2a548c;
+  --color-navy-700: #224372;
+  --color-navy-800: #16315c;
+  --color-navy-900: #0b2545;
+  --color-navy-950: #061a33;
+
+  --color-turquoise-50: #effdfa;
+  --color-turquoise-100: #cbf7ef;
+  --color-turquoise-200: #97eee1;
+  --color-turquoise-300: #5dded0;
+  --color-turquoise-400: #2ec4b6;
+  --color-turquoise-500: #14a89c;
+  --color-turquoise-600: #0e877f;
+  --color-turquoise-700: #106c67;
+  --color-turquoise-800: #115653;
+  --color-turquoise-900: #134846;
+  --color-turquoise-950: #042a29;
+
+  --color-pearl: #f6f9fc;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1da851;
+
+  --shadow-soft: 0 18px 50px -20px rgba(11, 37, 69, 0.18);
+  --shadow-card: 0 10px 40px -14px rgba(11, 37, 69, 0.16);
+  --shadow-glow: 0 18px 45px -12px rgba(20, 168, 156, 0.45);
+
+  --animate-float: floatY 7s ease-in-out infinite;
+  --animate-float-slow: floatY 10s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-pulse-ring: pulseRing 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-modal-in: modalIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-overlay-in: overlayIn 0.25s ease both;
+  --animate-drawer-in: drawerIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop-in: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-kenburns: kenburns 18s ease-in-out infinite alternate;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  /* Prevent form controls and grid children from forcing viewport overflow */
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-navy-900);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-turquoise-400);
+  color: var(--color-navy-950);
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(46, 196, 182, 0.65);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-pearl);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-navy-300), var(--color-navy-500));
+  border-radius: 999px;
+  border: 2px solid var(--color-pearl);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-turquoise-500);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable component classes (self-contained @apply only)            */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  /* Shared button base */
+  .btn,
+  .btn-primary,
+  .btn-navy,
+  .btn-outline,
+  .btn-whatsapp,
+  .btn-ghost-light {
+    @apply inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-full text-center font-bold tracking-tight transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-turquoise-300/60 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-turquoise-500 px-7 py-3.5 text-sm text-white shadow-glow hover:-translate-y-0.5 hover:bg-turquoise-600 hover:shadow-[0_22px_55px_-12px_rgba(20,168,156,0.6)] active:translate-y-0 sm:text-[15px];
+  }
+  .btn-navy {
+    @apply bg-navy-900 px-7 py-3.5 text-sm text-white shadow-soft hover:-translate-y-0.5 hover:bg-navy-800 active:translate-y-0 sm:text-[15px];
+  }
+  .btn-outline {
+    @apply border-2 border-navy-900/10 bg-white/80 px-7 py-3.5 text-sm text-navy-900 backdrop-blur hover:-translate-y-0.5 hover:border-navy-900 hover:bg-navy-900 hover:text-white active:translate-y-0 sm:text-[15px];
+  }
+  .btn-whatsapp {
+    @apply bg-whatsapp px-6 py-3.5 text-sm text-white shadow-[0_16px_40px_-12px_rgba(37,211,102,0.55)] hover:-translate-y-0.5 hover:bg-whatsapp-dark active:translate-y-0 sm:text-[15px];
+  }
+  .btn-ghost-light {
+    @apply border-2 border-white/35 bg-white/10 px-7 py-3.5 text-sm text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-navy-900 sm:text-[15px];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.24em] text-turquoise-600 sm:text-xs;
+  }
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.24em] text-turquoise-300 sm:text-xs;
+  }
+
+  .card {
+    @apply rounded-[1.75rem] bg-white shadow-card ring-1 ring-navy-900/[0.06];
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-navy-900/10 bg-pearl/70 px-4 py-3.5 text-[15px] font-medium text-navy-900 transition-all duration-200 placeholder:font-normal placeholder:text-navy-900/35 focus:border-turquoise-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-turquoise-500/15;
+  }
+  .input-error {
+    @apply border-red-400 bg-red-50/60 focus:border-red-500 focus:ring-red-500/15;
+  }
+  .label {
+    @apply mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-navy-900;
+  }
+  .field-error {
+    @apply mt-1.5 flex items-center gap-1 text-xs font-semibold text-red-600;
+  }
+
+  .nav-link {
+    @apply relative rounded-full px-1 py-2 text-[15px] font-bold text-navy-800/80 transition-colors duration-200 hover:text-turquoise-600;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-1/2 h-[3px] w-0 -translate-x-1/2 rounded-full bg-gradient-to-r from-turquoise-400 to-turquoise-600 transition-all duration-300;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-6;
+  }
+  .nav-link.active {
+    @apply text-navy-900;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-turquoise-50 px-3 py-1 text-xs font-bold text-turquoise-700 ring-1 ring-turquoise-600/15;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Scroll reveal                                                      */
+/* ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Keyframes & animation utilities                                    */
+/* ------------------------------------------------------------------ */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -400px 0;
+  }
+  to {
+    background-position: 400px 0;
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.08) translate(-1.2%, -1.2%);
+  }
+}
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-slide {
+  animation: fadeSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e8eef5 25%, #f4f8fc 37%, #e8eef5 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Decorative dotted patterns */
+.dot-grid {
+  background-image: radial-gradient(rgba(11, 37, 69, 0.14) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+.dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+/* Line clamp helpers */
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
